@@ -51,9 +51,10 @@ p{margin:0}
 .hero-card .banner{display:block;margin:24px auto 0;width:615px}
 
 /* Home cards */
-.cards{display:flex;justify-content:space-between;align-items:flex-start;padding:80px 40px}
-.card{flex:0 0 auto;padding:25px 15px 40px;border-radius:5px;background:var(--blue);color:#fff;text-align:center}
-.card:nth-child(1){width:383px}.card:nth-child(2){width:364px}.card:nth-child(3){width:373px}
+/* Widths below are the source site's own 1024px arrangement: WWS desktop is designed at 1024 and its content column never grows past it */
+.cards{display:flex;justify-content:space-between;align-items:flex-start;padding:80px 20px}
+.card{flex:0 0 auto;padding:25px 10px 40px;border-radius:5px;background:var(--blue);color:#fff;text-align:center}
+.card:nth-child(1){width:268px}.card:nth-child(2){width:255px}.card:nth-child(3){width:261px}
 .card>a{display:block}
 .card>a>img{margin:0 auto;height:115px;width:auto}
 .card h2{margin-top:25px;font-size:24px;line-height:26px;color:#fff}
@@ -73,14 +74,14 @@ p{margin:0}
 
 /* Footer */
 .site-footer{background:var(--footer);text-align:center;font-size:13px;line-height:22.75px;font-weight:300;letter-spacing:.26px;color:#000}
-.footer-inner{max-width:1360px;margin:0 auto;padding:65px 40px 0}
+.footer-inner{max-width:1360px;margin:0 auto;padding:65px 20px 0}
 .footer-id{font-size:13px;line-height:22.75px}
 .footer-id strong{font-weight:700;font-size:18px;line-height:32px}
 .footer-columns{display:flex;margin-top:25px}
-.footer-columns>div:nth-child(1){flex:0 0 226px}.footer-columns>div:nth-child(2){flex:0 0 334px}.footer-columns>div:nth-child(3){flex:0 0 192px}.footer-columns>div:nth-child(4){flex:0 0 302px}.footer-columns>div:nth-child(5){flex:0 0 224px}
+.footer-columns>div{flex:1 1 0;min-width:0}
 .footer-columns h2{font-size:14px;line-height:15.4px;font-weight:700;letter-spacing:.42px;margin-bottom:20px}
 .footer-columns ul{margin:0;padding:0;list-style:none}
-.footer-rule{margin:40px 40px 0;border:0;border-top:1px solid var(--rule)}
+.footer-rule{margin:40px 20px 0;border:0;border-top:1px solid var(--rule)}
 .footer-credit{padding:20px 0 80px}
 .footer-credit a{color:var(--link);text-decoration:none}
 
@@ -134,8 +135,8 @@ hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
 
 /* Blog / installations / news */
 .content-blog{display:flex;justify-content:space-between;padding:33px var(--gutter) 60px}
-.blog-main{width:892px;margin-left:3px}
-.blog-aside{width:233px}
+.blog-main{width:681px;flex:0 0 681px;margin-left:3px}
+.blog-aside{width:198px}
 .blog-aside h2{font-size:24px;line-height:26px;margin:0 0 10px}
 .blog-aside ul{margin:0;padding:0;list-style:none}
 .blog-aside a{text-decoration:none;letter-spacing:.56px}
@@ -180,8 +181,8 @@ hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
 .form-card{padding-bottom:45px}
 .submit{margin-top:6px;padding:12px 24px;border:0;background:#e0e0e0;font-size:11px;letter-spacing:2px;cursor:pointer}
 
-/* Tablet. WWS tablet content is a 640px column: design this range for 640px. */
-@media (max-width:1024px){
+/* Tablet: WWS tablet layout, 768-1023, designed at 768 (the live site scales it uniformly). Desktop starts at 1024. */
+@media (max-width:1023px){
   :root{--gutter:20px}
   .site-header{height:50px}
   .site-header.is-home{height:45px}
@@ -202,24 +203,16 @@ hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
   .content-about .column:first-child{flex:0 0 313px}
   .content-about img{width:313px}
   .content-blog{padding:33px var(--gutter) 60px}
-  .blog-main{width:681px;flex:0 0 681px;margin-left:3px;margin-right:0}
-  .blog-aside{width:198px}
+  .blog-main{margin-right:0}
   .hero{z-index:1}
   .hero-card{width:468px;margin-left:-246px;top:60px}
   .hero-card .banner{width:438px}
-  .cards{padding:80px 20px}
-  .card{padding-left:10px;padding-right:10px}
-  .card:nth-child(1){width:268px}.card:nth-child(2){width:255px}.card:nth-child(3){width:261px}
   .enquiry{padding:30px 20px}
   .footer-inset{margin:0 20px 20px;max-width:none}
-  .footer-inner{padding-left:20px;padding-right:20px}
-  .footer-columns>div:nth-child(n){flex:1 1 0}
-  .footer-rule{margin-left:20px;margin-right:20px}
 }
 
-/* WWS tablet column is 640px: reflow multi-column layouts below 820px so nothing has to be squeezed or clipped */
-@media (max-width:820px){
-  :root{--gutter:max(20px,calc((100vw - 640px) / 2))}
+/* Tablet reflow: multi-column rows that do not fit the 768 design width stack (same range as the tablet block) */
+@media (max-width:1023px){
   .page:not(.page-wide){margin:0 var(--gutter)}
   .footer-inset{margin:0 var(--gutter) 20px}
   .badge{right:20px}
@@ -236,8 +229,8 @@ hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
   .banner-service h1{width:160px}
 }
 
-/* Mobile */
-@media (max-width:600px){
+/* Phone: WWS phone layout, 320-767, designed at 390 */
+@media (max-width:767px){
   body{font-size:16px}
   .site-header{height:72px}
   .site-header.is-home{height:67px}
